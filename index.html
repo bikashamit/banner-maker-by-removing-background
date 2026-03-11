@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banner Maker</title>
+  </head>
+  <body>
+
+    <h1>Banner Maker</h1>
+
+    <!-- ── STEP 1: UPLOAD ───────────────────────────────────
+         Two buttons for single and multiple upload
+         Hidden file inputs triggered by main.ts
+    ─────────────────────────────────────────────────────── -->
+    <div id="upload-section">
+      <button id="btn-upload-single">Upload One Image</button>
+      <button id="btn-upload-multiple">Upload Multiple Images</button>
+
+      <input
+        type="file"
+        id="file-input-single"
+        accept="image/*"
+        style="display:none"
+      />
+      <input
+        type="file"
+        id="file-input-multiple"
+        accept="image/*"
+        multiple
+        style="display:none"
+      />
+    </div>
+
+    <!-- ── STEP 2: IMAGE LIST ────────────────────────────────
+         main.ts fills this with image cards + rank sliders
+    ─────────────────────────────────────────────────────── -->
+    <div id="image-list"></div>
+
+    <!-- ── STEP 3: CUSTOMIZE BANNER ─────────────────────────
+         User controls how the banner looks
+         main.ts reads these values before drawing
+    ─────────────────────────────────────────────────────── -->
+    <div id="customize-section">
+
+      <h3>Customize Banner</h3>
+
+      <div class="control-row">
+        <label for="bg-color">Background Color</label>
+        <input type="color" id="bg-color" value="#1a1a2e" />
+      </div>
+
+      <div class="control-row">
+        <label for="banner-text">Banner Text</label>
+        <input
+          type="text"
+          id="banner-text"
+          placeholder="Your name or tagline"
+        />
+      </div>
+
+      <div class="control-row">
+        <label for="text-color">Text Color</label>
+        <input type="color" id="text-color" value="#ffffff" />
+      </div>
+
+      <div class="control-row">
+        <label for="banner-size">Banner Size</label>
+        <select id="banner-size">
+          <!-- value format is WIDTHxHEIGHT -->
+          <!-- main.ts splits this by x to get width and height -->
+          <option value="1200x630">Web Banner (1200x630)</option>
+          <option value="1500x500">Twitter Header (1500x500)</option>
+          <option value="851x315">Facebook Cover (851x315)</option>
+          <option value="1080x1080">Square (1080x1080)</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- ── STATUS ────────────────────────────────────────────
+         main.ts updates this to show progress messages
+    ─────────────────────────────────────────────────────── -->
+    <p id="status"></p>
+
+    <!-- ── GENERATE BUTTON ───────────────────────────────────
+         Hidden until images are uploaded
+         main.ts shows it when images are added
+    ─────────────────────────────────────────────────────── -->
+    <button id="generate-btn" style="display:none">
+      ⚡ Remove BG + Generate Banner
+    </button>
+
+    <!-- ── CANVAS ────────────────────────────────────────────
+         canvas.ts draws the banner here
+         starts empty — filled after generate is clicked
+    ─────────────────────────────────────────────────────── -->
+    <canvas id="banner-canvas"></canvas>
+
+    <!-- ── DOWNLOAD BUTTON ───────────────────────────────────
+         Hidden until banner is drawn
+         main.ts shows it and handles download on click
+    ─────────────────────────────────────────────────────── -->
+    <button id="download-btn" style="display:none">
+      ⬇ Download Banner
+    </button>
+
+    <!-- loads our TypeScript entry point -->
+    <script type="module" src="/src/main.ts"></script>
+
+  </body>
+</html>

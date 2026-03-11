@@ -1,0 +1,126 @@
+/* ── GLOBAL ───────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background: #0a0a0a;
+  color: #f0f0f0;
+  padding: 24px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+/* ── UPLOAD SECTION ───────────────────────────────────────── */
+#upload-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #ff5c3a;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.85; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── IMAGE LIST ───────────────────────────────────────────── */
+#image-list {
+  display: flex;
+  flex-wrap: wrap;  /* wraps to next line if too many images */
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* ── IMAGE CARD ───────────────────────────────────────────── */
+/* each uploaded image gets one of these cards */
+.img-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 200px; /* fixed width so cards dont stretch */
+}
+
+/* the preview image inside each card */
+.img-card img {
+  width: 100%;       /* fill the card width */
+  height: 140px;     /* fixed height */
+  object-fit: cover; /* crop to fit without stretching */
+  border-radius: 8px;
+}
+
+.img-name {
+  font-size: 0.75rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* shows ... if name too long */
+}
+
+/* ── RANK SLIDER ──────────────────────────────────────────── */
+.rank-slider {
+  width: 100%;
+  accent-color: #ff5c3a;
+}
+
+.img-info label {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.img-status {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* ── REMOVE BUTTON ────────────────────────────────────────── */
+.remove-btn {
+  background: #2a2a2a;
+  color: #ff5c3a;
+  border: 1px solid #3a3a3a;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* ── STATUS TEXT ──────────────────────────────────────────── */
+#status {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+/* ── GENERATE BUTTON ──────────────────────────────────────── */
+#generate-btn {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #ff5c3a, #ffb547);
+  color: #000;
+  font-weight: bold;
+  padding: 12px 28px;
+  font-size: 1rem;
+}
+
+/* ── CANVAS ───────────────────────────────────────────────── */
+#banner-canvas {
+  border-radius: 12px;
+  max-width: 100%;
+  display: block;
+}
